@@ -1,0 +1,42 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# PHP dependencies
+/vendor/
+
+# JavaScript dependencies
+/node_modules/
+
+# Application logs
+*.log
+/logs/
+
+# Local configuration
+/config/local.php
+
+# Database backups
+*.sql.gz
+/backups/
+
+# Temporary files
+/tmp/
+/cache/
+
+# Testing artifacts
+/coverage/
+.phpunit.result.cache
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
