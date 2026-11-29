@@ -137,7 +137,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </button>
 
     </form>
-
+<p class="auth-link">
+    Already have an account?
+    <a href="login.php">Sign in</a>
+</p>
     <footer>
         AuthCore Identity Management System
         <br>
