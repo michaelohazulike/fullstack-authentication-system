@@ -183,3 +183,35 @@ Repository:
 https://github.com/michaelohazulike/fullstack-authentication-system
 
 Status: Active Development
+## Milestone 6 — REST API Development
+
+### Implemented Components
+
+- JSON response middleware
+- Application health monitoring endpoint
+- Authenticated user information endpoint
+- Administrator statistics endpoint
+- Session-based API authentication
+- Role-based API authorization
+- HTTP method validation
+- Structured error responses
+
+### Security Considerations
+
+- Sensitive password information is excluded.
+- API permissions are enforced on the server.
+- Private configuration remains outside the public directory.
+- Unauthorized requests receive appropriate HTTP status codes.
+
+### Testing
+
+Record actual API test results here after verification.
+
+### Development Status
+
+Educational implementation using session-based authentication.
+Token-based authentication for external mobile applications
+has not yet been implemented.
+
+Developed with AI-assisted guidance, local implementation,
+manual testing and version control.
