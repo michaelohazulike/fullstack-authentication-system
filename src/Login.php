@@ -65,7 +65,7 @@ class Login
 
         // Retrieve account.
         $statement = $this->pdo->prepare(
-            "SELECT id, name, email, password_hash, role, status
+            "SELECT id, name, email, password_hash, role, status, auth_version
              FROM users
              WHERE email = ?
              LIMIT 1"
@@ -106,11 +106,12 @@ class Login
             ];
         }
 
-        $_SESSION = [
-            'user_id' => (int) $user['id'],
-            'login_time' => time(),
-            'last_activity' => time()
-        ];
+       $_SESSION = [
+    'user_id' => (int) $user['id'],
+    'auth_version' => (int) $user['auth_version'],
+    'login_time' => time(),
+    'last_activity' => time()
+];
 
         $this->recordAttempt($email, $ip, true);
 

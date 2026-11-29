@@ -215,3 +215,53 @@ has not yet been implemented.
 
 Developed with AI-assisted guidance, local implementation,
 manual testing and version control.
+## Milestone 8 — Automated Integration Testing
+
+### Testing Infrastructure
+
+Implemented a PHP command-line integration test suite
+covering 17 database and authentication checks.
+
+### Test Coverage
+
+- Database connectivity
+- Input validation
+- Account registration
+- Password hashing
+- Default account permissions
+- Duplicate email protection
+- Password verification
+- Password recovery token generation
+- Token hashing
+- Password reset functionality
+- Authentication version updates
+- Token reuse prevention
+- Token expiration
+- Security audit logging
+
+### Test Isolation
+
+The test suite generates a unique fictional account
+and attempts to remove its associated records
+after execution.
+
+### Execution
+
+php tests/integration-test.php
+
+### Results
+
+Record the actual number of passed and failed tests
+after running the test suite.
+
+### Limitations
+
+The tests cover selected backend functionality.
+Full HTTP authentication, browser interaction,
+concurrent requests and production security testing
+require additional verification.
+
+### Development Methodology
+
+AI-assisted implementation with local execution,
+manual verification, documentation and version control.

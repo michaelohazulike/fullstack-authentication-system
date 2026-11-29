@@ -1,0 +1,4 @@
+USE authcore_db;
+
+ALTER TABLE users
+ADD COLUMN auth_version INT UNSIGNED NOT NULL DEFAULT 1;

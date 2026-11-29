@@ -25,7 +25,7 @@ function require_auth(): array
 
     $statement = $pdo->prepare(
         "SELECT id, name, email, role, status,
-                created_at, last_login_at
+                created_at, last_login_at, auth_version
          FROM users
          WHERE id = ?
          LIMIT 1"
@@ -34,7 +34,10 @@ function require_auth(): array
     $statement->execute([$userId]);
     $user = $statement->fetch();
 
-    if (!$user || $user['status'] !== 'active') {
+  if (!$user ||
+    $user['status'] !== 'active' ||
+    (int) ($_SESSION['auth_version'] ?? 0)
+        !== (int) $user['auth_version']) {
 
         $_SESSION = [];
         session_regenerate_id(true);
