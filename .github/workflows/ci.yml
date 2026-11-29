@@ -1,0 +1,98 @@
+name: AuthCore CI
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+
+  integration-tests:
+
+    name: PHP Integration Tests
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    services:
+
+      database:
+
+        image: mariadb:10.11
+
+        env:
+          MARIADB_ROOT_PASSWORD: ci_root_password
+          MARIADB_DATABASE: authcore_db
+          MARIADB_USER: authcore_test
+          MARIADB_PASSWORD: ci_test_password
+
+        ports:
+          - 3307:3306
+
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_mysql, mysqli
+          coverage: none
+
+      - name: Configure test database connection
+        run: |
+          cat > config/local.php <<'PHP'
+          <?php
+
+          return [
+              'host' => '127.0.0.1',
+              'port' => 3307,
+              'database' => 'authcore_db',
+              'username' => 'authcore_test',
+              'password' => 'ci_test_password',
+          ];
+          PHP
+
+      - name: Import database schema
+        env:
+          DB_CONTAINER: ${{ job.services.database.id }}
+        run: |
+          docker exec -i "$DB_CONTAINER" \
+            mariadb -u root -pci_root_password \
+            < database/schema.sql
+
+      - name: Run database migrations
+        env:
+          DB_CONTAINER: ${{ job.services.database.id }}
+        run: |
+          docker exec -i "$DB_CONTAINER" \
+            mariadb -u root -pci_root_password \
+            < database/migration-002.sql
+
+      - name: Validate PHP syntax
+        run: |
+          find config src middleware public scripts tests \
+            -type f -name "*.php" -print0 \
+            | xargs -0 -r -n1 php -l
+
+      - name: Test database connection
+        run: php tests/database-connection.php
+
+      - name: Execute integration tests
+        run: php tests/integration-test.php
